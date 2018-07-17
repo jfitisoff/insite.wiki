@@ -69,7 +69,7 @@ Will return a match for the following URL string:
 
 Insite does some additional work above and beyond the basic URL template URL matching mechanism, so you _shouldn't_ encounter the scenario outlined above. If you do, please report it. 
 
-For the time being, you can define a "URL matcher" to work around these sorts of problems if you run into them (See below.) 
+For the time being, you can define a "URL matcher" to work around these sorts of problems if you run into them (See below for instructions.) 
 
 ## URL matchers
 To override the default template URL matching you can define a URL matcher. The URL matcher is a regular expression that's used to match the URL in place of the template. It completely replaces the URL template when it comes to identifying pages:
