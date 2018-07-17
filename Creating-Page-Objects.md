@@ -1,6 +1,6 @@
 After you've defined a site class you can start writing page objects.
 
-## Sample page
+## Sample page definition
 
 ```ruby
 # This is a very simple example. It assumes that you've created a site 
