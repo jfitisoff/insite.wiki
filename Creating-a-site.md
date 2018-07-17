@@ -20,6 +20,7 @@ class MySite
   include Insite
   set_custom_tags "custom-tag1", "custom-tag2"
 end
+```
 
 This creates empty component classes for each tag you pass in, which are basically custom DOM elements that you can use to define page element accessors when working with page objects.
 
