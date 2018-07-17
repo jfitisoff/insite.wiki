@@ -61,7 +61,7 @@ Both of these templates:
  * "/members/{member_code}"
  * "/members/{member_code}/edit"
 
-Could conceivably lead to a match on the "wrong" URL. Both of them will match on the following URL string:
+Will return a match for the following URL string:
 
 ```
 "/members/12345/edit"
