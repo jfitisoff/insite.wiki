@@ -60,7 +60,8 @@ Short answer is that there shouldn't be. If you do run into something, please re
 Both of these templates:
  * "/members/{member_code}"
  * "/members/{member_code}/edit"
-Could conceivably lead to a match on the "wrong" URL. Both of these templates will match the following URL string:
+
+Could conceivably lead to a match on the "wrong" URL. Both of them will match on the following URL string:
 
 ```
 "/members/12345/edit"
