@@ -55,7 +55,9 @@ set_url "/members/{member_code}"
 As mentioned above, Ruby string interpolation isn't being used here. When defining URL variables, just use curly brackets _without_ the pound sign.
 
 #### Technical stuff: Will there be URL template matching problems?
-URL templates come with their own set of problems. For example, both of these templates:
+Short answer is that there shouldn't be. If you do run into something, please report it. 
+
+Both of these templates:
  * "/members/{member_code}"
  * "/members/{member_code}/edit"
 Could conceivably lead to a match on the "wrong" URL. Both of these templates will match the following URL string:
