@@ -34,8 +34,8 @@ end
 ```
 ## Setting a page's URL
 When defining a page URL using the set_url method, you can:
- * Specify a **RELATIVE URL**. When a relative URL is specified, the base URL (provided as an argument when you create a new site instance) and the relative URL are concatenated together to form a complete URL
- * Provide a **FULL URL**. In this case, the base URL isn't used.
+ * Specify a **RELATIVE URL**. This is the most common use case. When a relative URL is specified, the base URL (provided as an argument when you create a new site instance) and the relative URL are concatenated together to form a complete URL
+ * Provide a **FULL URL**. In this case, the base URL is ignored.
  * **Don't** specify a URL. In this case, the base URL will be used (Generally you almost never want to do this.) 
 
 ### URL templates
