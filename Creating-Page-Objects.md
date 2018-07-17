@@ -81,3 +81,5 @@ class MemberEditPage < MySite::Page
 end
 ```
 
+## Defining page element accessors
+...
