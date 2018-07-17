@@ -66,7 +66,7 @@ Could conceivably lead to a match on the "wrong" URL. Both of these templates wi
 ```
 Insite does some additional work above and beyond the basic URL template URL matching mechanism, so you shouldn't encounter the problem outlined above. But you can define a "URL matcher" to work around these problems (See below.)
 
-# URL matchers
+## URL matchers
 To override the default template URL matching you can define a URL matcher. The URL matcher is a regular expression that's used to match the URL in place of the template. It completely replaces the URL template when it comes to identifying pages:
 ```ruby
 class MemberEditPage < MySite::Page
