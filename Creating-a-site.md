@@ -24,4 +24,4 @@ end
 
 This creates empty component classes for each tag you pass in, which are basically custom DOM elements that you can use to define page element accessors when working with page objects.
 
-You don't actually have to define your custom tags in the site definition. It's just quick and dirty bulk import option that you can use to register your custom tags, some of which likely won't need any custom functionality.
+You don't actually have to define your custom tags in the site definition. It's also possible to define component classes to wrap additional functionality around an HTML element. This is just a quick and dirty bulk create option that you can use to register your custom tags, some of which likely won't need any custom functionality.
