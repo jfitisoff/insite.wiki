@@ -1,0 +1,75 @@
+After you've defined a site class you can start writing page objects.
+
+## Sample page
+
+```ruby
+# This is a very simple example. It assumes that you've created a site 
+# class called "MySite." 
+
+# 1.)
+# Your pages should inherit from your site's Page class. You don't need
+# to define this class for your site, it's automatically created when
+# you include the module.
+class LoginPage < MySite::Page
+  # 2.)
+  # Define a relative URL for the page (or a complete URL.) Most of the
+  # time you'll want to define a relative URL. The string provided here
+  # is used to create a URL template. See below for more information.
+  set_url "/login"
+
+  # 3.)
+  # Define accessor methods for your page elements.
+  text_field :email,         id: "email"
+  text_field :password,      id: "pwd"
+  button     :log_in_button, type: "submit"
+
+  # 4.)
+  # Define higher-level methods that use these page elements. See below
+  # for more info about the update_page method and updating pages.
+  def log_in(hsh = {})
+    update_page hsh
+    log_in_button.click
+  end
+end
+```
+## Setting a page's URL
+When defining a page URL using the set_url method, you can:
+ * Specify a **RELATIVE URL**. When a relative URL is specified, the base URL (provided as an argument when you create a new site instance) and the relative URL are concatenated together to form a complete URL
+ * Provide a **FULL URL**. In this case, the base URL isn't used.
+ * **Don't** specify a URL. In this case, the base URL will be used (Generally you almost never want to do this.) 
+
+### URL templates
+Whatever option you use, it'll result in a URL template getting created for the page. Insite uses URL templates to build page URLs (and in many cases to identify whether the browser's URL is correct or not for the page.) "URL template" isn't a conversational term, it's an actual thing with a [RFC](https://www.rfc-editor.org/rfc/rfc6570.txt). Insite uses [addressable](https://github.com/sporkmonger/addressable) to implement URL templates for its page objects. Templates allow you to build (and identify) complex URLs but they have their own set of rules and it's definitely worth a mention here because a lot of people aren't familiar with them.
+
+#### Embedded variables
+Let's say that you are testing an health club app. This app allows you to create, edit and view club members. The URLs for these pages look like this:
+* /members _(Summary page that shows all members.)_
+* /members/**:member_code** _(Details page for a single member, :member_code is a code that uniquely identifies a member.)_
+* /members/**:member_code**/edit _(Edit page for an individual member.)_
+
+The member_code (which will be different for each member) can be handled in the page's URL definition like this:
+```ruby
+# IMPORTANT: String interpolation isn't being used here (so no pound sign.)
+set_url "/members/{member_code}"
+```
+As mentioned above, Ruby string interpolation isn't being used here. When defining URL variables, just use curly brackets _without_ the pound sign.
+
+#### Technical stuff: Will there be URL template matching problems?
+URL templates come with their own set of problems. For example, both of these templates:
+ * "/members/{member_code}"
+ * "/members/{member_code}/edit"
+Could conceivably lead to a match on the "wrong" URL. Both of these templates will match the following URL string:
+```
+"/members/12345/edit"
+```
+Insite does some additional work above and beyond the basic URL template URL matching mechanism, so you shouldn't encounter the problem outlined above. But you can define a "URL matcher" to work around these problems (See below.)
+
+# URL matchers
+To override the default template URL matching you can define a URL matcher. The URL matcher is a regular expression that's used to match the URL in place of the template. It completely replaces the URL template when it comes to identifying pages:
+```ruby
+class MemberEditPage < MySite::Page
+  set_url "/members/{member_code}/edit"
+  set_url_matcher %r{/members/\d+/edit}
+end
+```
+
