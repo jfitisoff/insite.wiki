@@ -54,6 +54,13 @@ set_url "/members/{member_code}"
 ```
 As mentioned above, Ruby string interpolation isn't being used here. When defining URL variables, just use curly brackets _without_ the pound sign.
 
+If the template includes embedded variables then you pass them in as hash arguments like this:
+
+```ruby
+# Access the details page for club member with member code 12345:
+s.member_details_page(member_code: 12345)
+```
+
 #### Technical stuff: Will there be URL template matching problems?
 Short answer is that there shouldn't be. If you do run into something, please report it. 
 
