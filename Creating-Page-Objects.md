@@ -1,4 +1,4 @@
-After you've defined a site class you can start writing page objects.
+You can start writing page objects after you've defined a site class for your site.
 
 ## Sample page object definition
 
@@ -39,7 +39,7 @@ When defining a page URL using the set_url method, you can:
  * **Don't** specify a URL. In this case, the base URL will be used (Generally you almost never want to do this.) 
 
 ### URL templates
-Whatever option you use, it'll result in a URL template getting created for the page. Insite uses URL templates to build page URLs (and in many cases to identify whether the browser's URL is correct or not for the page.) "URL template" isn't a conversational term, it's an actual thing with a [RFC](https://www.rfc-editor.org/rfc/rfc6570.txt). Insite uses [addressable](https://github.com/sporkmonger/addressable) to implement URL templates for its page objects. Templates allow you to build (and identify) complex URLs but they have their own set of rules and it's definitely worth a mention here because a lot of people aren't familiar with them.
+Whatever option you use, it'll result in a URL template getting created for the page. Insite uses URL templates to build page URLs and (mostly) to identify whether the browser's URL is correct or not for a given page. "URL template" isn't a conversational term, it's an actual thing with an [RFC](https://www.rfc-editor.org/rfc/rfc6570.txt). Insite uses [addressable](https://github.com/sporkmonger/addressable) to implement URL templates for its page objects. Templates allow you to build (and identify) complex URLs but they have their own set of rules and it's definitely worth mentioning URL templates here because a lot of people aren't familiar with them.
 
 #### Embedded variables
 Let's say that you are testing an health club app. This app allows you to create, edit and view club members. The URLs for these pages look like this:
