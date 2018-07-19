@@ -1,0 +1,86 @@
+Insite's approach to site navigation is not the same as page object libraries. Most libraries have you do something like this:
+
+```ruby
+# Start by creating a browser/driver instance:
+driver  = Selenium::WebDriver.for :firefox
+
+# Create a new instance of a page class, feeding it the browser:
+login_page = LoginPage.new(driver)
+
+# Visit the page:
+login_page.visit
+
+# Log in.
+login_page.log_in(user: 'foo@example.com', password: 'Passw0rd1')
+
+# Create a new page object for the resulting page:
+home_page = HomePage.new(driver)
+
+# Do something to confirm that the home page is loaded:
+home_page.is_loaded?
+```
+
+This process gets repeated as you work your way through a test scenario. Each page is a stepping stone and the stones (typically) don't have much knowledge of each other. And as you walk through the application, you have to declare a new page instance, feeding it a browser. You then assign the newly created page to a variable and start to work with it.
+
+The main difference between Insite and other page object libraries is that it models your web application as a site rather than a collection of pages. You define a class for your _site_ and only after that do you start to create your pages. Then when you're ready to work with your application you create an instance of your site class and it becomes the main interface for all of the pages that you've defined.
+
+## No need to pass in a browser when creating pages
+Once you declare a new instance of your site it manages the browser:
+```ruby
+# New site
+s = MySite.new("https://baseurlforsite.org")
+
+# Site opens a browser. The initialized browser gets passed down to pages for
+# you automatically
+s.open
+
+# Accessor method for a page. Your site will automatically have a page accessor
+# method for every page that you define. When you call a page method a it
+# initializes a new instance of the page, browser included:  
+page = s.login_page
+```
+
+## Smart navigation
+Insite pays attention to the browser's URL. It also knows about all of its pages and each of those pages have a URL template defined for it. It uses this information in a variety of ways.
+
+### Page navigation is automatic
+When a page accessor method is called, insite checks the current browser URL. If the desired page isn't currently being displayed, it _automatically_ navigates to the correct URL for you:
+
+```ruby
+# New browser instance, blank page.
+s.open
+
+# The login_page isn't being displayed so this triggers navigation to the correct page:
+s.login_page
+=><#LoginPage>
+
+# At this point, the browser is now on the login_page. Calling the same method again
+# **won't** trigger navigation (since you are already there):
+s.login_page
+=><#LoginPage>
+```
+
+### Better visibility into failures triggered by navigation errors  
+Because the site object is aware of all of its pages it can do some extra work when navigating and return better information when there's an error. You'll get an error when navigation fails. When that happens, insite will raise an error and the error will include the name of the page that you actually got (or if the page doesn't have a definition it'll explain that in the error and include the URL of the undefined page.) 
+
+```ruby
+# User is logged in and tries to access a page that she/he doesn't have access
+# rights for:
+
+# User is on the Home Page:
+s.page
+=><#HomePage>
+
+# User tries to get to an admin page but doesn't have permission and is 
+# redirected back to the Home Page
+s.administrator_page
+# Error occurs here (with info about the page being displayed)
+```
+
+## No need to declare a new variable each time you work with a page
+The site object caches pages whenever you navigate. It also delegates method calls down to the current page. So it's not actually necessary to explicitly declare page variables: You can just use the site:
+
+```ruby
+s.login_page
+s.log_in
+```
