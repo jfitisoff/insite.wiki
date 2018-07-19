@@ -88,5 +88,44 @@ class MemberEditPage < MySite::Page
 end
 ```
 
-## Defining page element accessors
-...
+## Defining page element and component accessors
+Each standard DOM element has a corresponding method for defining page accessors in page objects. Insite element classes are wrappers around their corresponding watir classes. Here's how you define accessor methods:
+
+```ruby
+# [DOM TYPE]  [METHOD NAME]   [HOW, WHAT (HASH ARGS)]
+  div         :customer_info  id: "cinfo", text /^Customer/
+
+# [DOM TYPE]  [METHOD NAME]   [HOW, WHAT (NON-HASH ARGS, SINGLE IDENTIFIER)]
+  div         :customer_info  :id, "cinfo"
+```
+
+## Defining page component accessors
+If you've defined components, there will be two methods available to add them when defining page objects. One method will be for an individual instance of the component and another represents a collection. 
+
+The method names will be the snake case version of the component's class name (or the pluralized snake case version of the class name for the collection case):
+
+```ruby
+class FooWidget < MySite::Component
+end
+
+class UICard < MySite::Component
+end
+
+class ExamplePage < Mysite::Page
+  set_url "/example"
+
+  # Accessor method for instance of FooWidget.
+  foo_widget :my_foo_widget, text: 'My Foo Widget Title'
+
+  # Accessor method for a single UICard
+  ui_card  :first_card, index: 0
+
+  # Accessor method for all UI cards on the page. But it's worth noting
+  # here that ui_card and ui_cards accessor methods automatically got
+  # defined for all pages when the component was created, so you might
+  # not want to even bother manually creating an accessor method in this
+  # case.
+  ui_cards :cards
+end
+```
+
