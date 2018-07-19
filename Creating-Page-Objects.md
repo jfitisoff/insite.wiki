@@ -99,8 +99,8 @@ Each standard DOM element has a corresponding method for defining page accessors
   div         :customer_info  :id, "cinfo"
 ```
 
-## Defining page component accessors
-If you've defined components, there will be two methods available to add them when defining page objects. One method will be for an individual instance of the component and another represents a collection. 
+### Page component accessors
+Components work the same way. If you've defined components, there will be two methods available to add them when defining page objects. One method will be for an individual instance of the component and another represents a collection. 
 
 The method names will be the snake case version of the component's class name (or the pluralized snake case version of the class name for the collection case):
 
