@@ -74,6 +74,23 @@ s.administrator_page
 # Error occurs here (with info about the page being displayed)
 ```
 
+Something similar happens if there's an error when updating a page element. The error will be temporarily rescued and there's a check to see if the page has changed. If the page _hasn't_ changed then the original error will be raised. If the page _has_ changed, the new page will be cached and the site will attempt to re-apply the method call. If _that_ attempt fails then an error will be raised (and that error will tell you what page it is and that the method isn't supported for the page.) Here's an example:
+
+```ruby
+# Test incorrectly clicks on a link that navigates to another page.
+
+Go to page 1:
+s.example_page1
+=> <#ExamplePage1>
+
+# Click on a link that changes the page in the browser (Example Page 2):
+s.nav_link.click
+
+# Try to set a field, thinking that you're still on Example Page 1:
+s.example_page1_text.set "foo"
+# Error raised here.
+```
+
 ## No need to declare a new variable each time you work with a page
 The site object caches pages whenever you navigate. It also delegates method calls down to the current page. So it's not actually necessary to explicitly declare page variables: You can just use the site:
 
