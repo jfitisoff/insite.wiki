@@ -61,7 +61,9 @@ s.login_page
 ```
 
 ### Better visibility into failures triggered by navigation errors  
-Because the site object is aware of all of its pages it can do some extra work when navigating and return better information when there's an error. You'll get an error when navigation fails. When that happens, insite will raise an error and the error will include the name of the page that you actually got (or if the page doesn't have a definition it'll explain that in the error and include the URL of the undefined page.) 
+One thing that often happens with UI automation is that there's some unanticipated condition that results in the wrong page being displayed. Then a method call fails because the page is wrong and an element can't be found. The problem with these sorts of failures is that you often need to spend time triaging them (Was it a problem with the test or was it a valid failure?)
+
+Because the site object is aware of all of its pages it can do some extra work when navigating and return better information when these sorts of errors pop up. You'll get an error when navigation fails. When that happens, insite will raise an error and the error will include the name of the page that you actually got (or if the page doesn't have a definition it'll explain that in the error and include the URL of the undefined page.) 
 
 ```ruby
 # User is on the Home Page:
