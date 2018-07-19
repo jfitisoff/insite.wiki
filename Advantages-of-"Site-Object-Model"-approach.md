@@ -64,15 +64,12 @@ s.login_page
 Because the site object is aware of all of its pages it can do some extra work when navigating and return better information when there's an error. You'll get an error when navigation fails. When that happens, insite will raise an error and the error will include the name of the page that you actually got (or if the page doesn't have a definition it'll explain that in the error and include the URL of the undefined page.) 
 
 ```ruby
-# User is logged in and tries to access a page that she/he doesn't have access
-# rights for:
-
 # User is on the Home Page:
 s.page
 =><#HomePage>
 
-# User tries to get to an admin page but doesn't have permission and is 
-# redirected back to the Home Page
+# User tries to get to an admin page but doesn't have access rights and is 
+# redirected back to the Home Page.
 s.administrator_page
 # Error occurs here (with info about the page being displayed)
 ```
@@ -81,6 +78,14 @@ s.administrator_page
 The site object caches pages whenever you navigate. It also delegates method calls down to the current page. So it's not actually necessary to explicitly declare page variables: You can just use the site:
 
 ```ruby
+# Site caches each page as it as accessed.
 s.login_page
-s.log_in
+
+# the log_in method that was defined for the LoginPage class can be called
+# directly from the site object (which will delegate the call down to the
+# page):
+s.log_in(user: "foo@example.com", password: "Passw0rd1")
+
+# You could assign the page object to a variable if you wanted to but it's
+# extra work for no real benefit. 
 ```
