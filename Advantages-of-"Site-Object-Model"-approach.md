@@ -73,7 +73,7 @@ s.page
 # User tries to get to an admin page but doesn't have access rights and is 
 # redirected back to the Home Page.
 s.administrator_page
-# Error occurs here (with info about the page being displayed)
+# Error occurs here (explaining that you ended up on the wrong page.)
 ```
 
 Something similar happens if there's an error when updating a page element. The error will be temporarily rescued and there's a check to see if the page has changed. If the page _hasn't_ changed then the original error will be raised. If the page _has_ changed, the new page will be cached and the site will attempt to re-apply the method call. If _that_ attempt fails then an error will be raised (and that error will tell you what page it is and that the method isn't supported for the page.) Here's an example:
@@ -81,7 +81,7 @@ Something similar happens if there's an error when updating a page element. The 
 ```ruby
 # Test incorrectly clicks on a link that navigates to another page.
 
-Go to page 1:
+# Go to page 1:
 s.example_page1
 => <#ExamplePage1>
 
