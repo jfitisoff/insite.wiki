@@ -1,10 +1,10 @@
-Insite's approach to site navigation is not the same as page object libraries. Most libraries have you do something like this:
+Page object workflows often look something like this:
 
 ```ruby
 # Start by creating a browser/driver instance:
 driver  = Selenium::WebDriver.for :firefox
 
-# Create a new instance of a page class, feeding it the browser:
+# Create a new instance of a page class, possibly feeding it a browser object:
 login_page = LoginPage.new(driver)
 
 # Visit the page:
@@ -20,9 +20,10 @@ home_page = HomePage.new(driver)
 home_page.is_loaded?
 ```
 
-This process gets repeated as you work your way through a test scenario. Each page is a stepping stone and the stones (typically) don't have much knowledge of each other. And as you walk through the application, you have to declare a new page instance, feeding it a browser. You then assign the newly created page to a variable and start to work with it.
+This process gets repeated when working through a test scenario. Each page gets initialized separately. Each page object encapsulates the functionality of an individual page. 
 
-The main difference between Insite and other page object libraries is that it models your web application as a site rather than a collection of pages. You define a class for your _site_ and only after that do you start to create your pages. Then when you're ready to work with your application you create an instance of your site class and it becomes the main interface for all of the pages that you've defined.
+The main difference between Insite and other page object libraries is that it models your web application as a site rather than a collection of pages. You define a class for your _site_ and only after that do you start to create your pages. Then when you're ready to work with your application you create an instance of your site class and use it as the interface for all of the pages that you've defined.
+
 
 ## No need to pass in a browser when creating pages
 Once you declare a new instance of your site it manages the browser:
