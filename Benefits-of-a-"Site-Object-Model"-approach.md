@@ -22,7 +22,7 @@ home_page.is_loaded?
 
 This process gets repeated when working through a test scenario. Each page gets initialized separately. Each page object encapsulates the functionality of an individual page. 
 
-The main difference between Insite and other page object libraries is that it models your web application as a site rather than a collection of pages. You define a class for your _site_ and only after that do you start to create your pages. Then when you're ready to work with your application you create an instance of your site class and use it as the interface for all of the pages that you've defined.
+The main difference between Insite and other page object libraries is that it models your web application as a _site_ rather than a _collection of pages_. You define a class for your site and only after that do you start to create your pages. Then when you're ready to work with your application you create an instance of your site class and use it as the interface for all of the pages that you've defined.
 
 
 ## No need to pass in a browser when creating pages
