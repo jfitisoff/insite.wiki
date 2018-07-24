@@ -55,19 +55,19 @@ By default, once you create a selector you can't change it. But you can specify 
 class SomePage < MySite::Page
   set_url "/some_page"
 
-  # The selector for this toggle will combine the base selector defined for the 
-  # component with the selector provided with the method call:
-  #  - class 'Toggle'
-  #  - text: "Disable Email"
+  # The selector for this toggle will combine the base selector that was 
+  # originally defined for the component (class attribute must include 
+  # 'Toggle') with the selector provided in the method call 
+  # (text == "Disable Email"):
   # 
   toggle :disable_email, text: "Disable Email"
 end 
 
-You can override the default selector if it's necessary. If you have one component that inherits from another component, you can use the `select_by!` method to completely replace the original, inherited selector arguments. which is the bang version of the method above and completely overwrites any existing selector arguments.
+You can override the default selector if necessary. If you have one component that inherits from another component, you can use the `select_by!` method to completely replace the original, inherited selector arguments.
 
 The process of identifying components is a little more complicated than identifying DOM elements. Each DOM element has a unique tag. Components are a little more abstract. They're designed to model features that your developers are writing and there may be (hopefully minor) variations in how that feature is implemented in the UI. For example, sometimes a UI card might be implemented in a div and sometimes in a section.
 
-Ideally, you want to find one thing (or a reliable combination of things) that you can use to uniquely identify components on a page. In some cases you can do that by class, or maybe the component uses a non-standard HTML tag. But you can have more complicated cases. For example, maybe you are trying to model cards in your application and the cards are sometimes implemented in a div and sometimes in a section. It may take a little work to figure this out but it's well worth it.
+Ideally, you want to find one thing (or a reliable combination of things) that you can use to uniquely identify components on a page. In some cases you can do that by class, or maybe the component uses a non-standard HTML tag. But you can have more complicated cases. For example, maybe you are trying to model cards in your application and the cards are sometimes implemented in a div and sometimes in a section. It may take a little work to figure this out but there's usually a way because your developers are using a framework.
 
 ## Using components
 
