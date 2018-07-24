@@ -33,7 +33,7 @@ Benefits:
 
  * Page implementations become more standardized: If you use the same component everywhere that the feature occurs then the way that you interface with the feature is uniform throughout the application.
  * Easier maintenance: When you use components, the implementation is in one place and you don't have to make changes in multiple places.
- * Faster maintenance: Helps to enforce [https://en.wikipedia.org/wiki/Don%27t_repeat_yourself](DRY). You only need to make fixes or updates in one place.
+ * Faster maintenance: Helps to enforce ["https://en.wikipedia.org/wiki/Don%27t_repeat_yourself"](DRY). You only need to make fixes or updates in one place.
  * Because components behave the same as DOM elements, you can use components within components. You can also chain method calls between components and elements. This simplifies the process of modeling complex functionality in your test framework.
 
 ## Defining a component's selector
