@@ -38,7 +38,7 @@ Benefits:
 
 ## Defining a component's selector
 
-Insite has a facility for defining a _selector_ for components. The selector is a baseline set of attributes that can be used to uniquely identify instances of the component wherever you're looking for them. It provides parity with the standard DOM elements.
+Insite has a facility for defining a _selector_ for components. The selector is a baseline set of attributes that can be used to uniquely identify instances of the component wherever you're looking for it. It provides parity with the standard DOM elements.
 
 It's not strictly necessary to define a selector. If you don't define a selector in the component's class definition, it's still possible to provide selector arguments when defining a component accessor within a page, or when using the default instance methods that automatically get defined for your page objects. 
 
