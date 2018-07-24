@@ -48,8 +48,6 @@ The Toggle component example shown above identifies toggles by class:
 select_by class: 'Toggle'
 ``` 
 
-### Overriding the default selector
-
 By default, once you create a selector you can't change it. But you can specify additional arguments. For example, let's say that you want to use the Toggle component above in a page. But there's more than one toggle on that page and you want to identify the toggle by its label text:
 
 ```ruby
@@ -64,6 +62,8 @@ class SomePage < MySite::Page
   toggle :disable_email, text: "Disable Email"
 end 
 ```
+
+### Overriding the default selector
 
 You can override the default selector if necessary. If you have one component that inherits from another component, you can use the `select_by!` method to completely replace the original, inherited selector arguments.
 
