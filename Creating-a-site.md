@@ -11,9 +11,9 @@ end
 
 When included, the Insite module adds a Page class that you can use to create page objects.
 
-## Define Custom Tags in Site Definition (Optional)
+## Defining custom tags in your site definition (optional)
 
-If your application uses non-standard HTML tags, you can specify those tags when creating your site using the set_custom_tags method:
+If your application uses non-standard HTML tags, you can optionally specify those tags when creating your site using the set_custom_tags method:
 
 ```ruby
 class MySite
