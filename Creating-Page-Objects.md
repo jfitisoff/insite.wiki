@@ -33,7 +33,7 @@ class LoginPage < MySite::Page
 end
 ```
 ## Setting a page's URL
-When defining a page URL using the set_url method, you can:
+When defining a page URL using the `set_url` method, you can:
  * Specify a **RELATIVE URL**. This is the most common use case. When a relative URL is specified, the base URL (provided as an argument when you create a new site instance) and the relative URL are concatenated together to form a complete URL
  * Provide a **FULL URL**. In this case, the base URL is ignored.
  * **Don't** specify a URL. In this case, the base URL will be used (Generally you almost never want to do this.) 
@@ -52,19 +52,33 @@ The member_code (which will be different for each member) can be handled in the 
 # IMPORTANT: String interpolation isn't being used here (so no pound sign.)
 set_url "/members/{member_code}"
 ```
-As mentioned above, Ruby string interpolation isn't being used here. When defining URL variables, just use curly brackets _without_ the pound sign.
+As mentioned above, _Ruby_ _string_ _interpolation_ _isn't_ _being_ _used_ _here_. This is because URL templates don't do _immediate_ _string_ _interpolation_. You must _omit_ the leading pound sign when defining you're embedded variables in order for your templates to work. When defining URL variables, just use curly brackets _without_ the pound sign.
 
-If the template includes embedded variables then you pass them in as hash arguments like this:
+If the template for your page includes embedded variables then you pass them in as hash arguments like this:
 
 ```ruby
 # Access the details page for club member with member code 12345:
 s.member_details_page(member_code: 12345)
 ```
 
-#### Technical stuff: Will there be URL template matching problems?
-Short answer is that there shouldn't be. If you do run into something, please report it. 
+In the example above, a `member_code` is being passed in as a hash argument. But insite also does some additional work when some non-hash object is passed in. It will query the object to see if it responds to a method call that corresponds to the argument name (duck typing.) This simplifies page method calls. 
 
-Both of these templates:
+Let's say that there's an API object or an ActiveRecord DB object for the health club member.
+
+```ruby
+# member is some Ruby object that responds to member_code:
+s.member_details_page(member)
+
+# No need to do something like this:
+s.member_details_page(member_code: member.member_code)
+```
+
+#### Technical stuff: Hey, will there be any URL template matching problems?
+Short answer is that there shouldn't be. 
+
+This is because insite has this idea of a site object and the site object knows about all of its pages (and the templates that were defined for them.) This makes it easier for the library to do a little bit of extra work to ensure that the right page is matched when the site's context changes.
+
+A little more background: Both of these templates:
  * "/members/{member_code}"
  * "/members/{member_code}/edit"
 
@@ -74,11 +88,21 @@ Will return a match for the following URL string:
 "/members/12345/edit"
 ```
 
-Insite does some additional work above and beyond the basic URL template URL matching mechanism, so you _shouldn't_ encounter the scenario outlined above. If you do, please report it. 
+Which _could_ result in a situation like this (but shouldn't with insite):
 
-For the time being, you can define a "URL matcher" to work around these sorts of problems if you run into them (See below for instructions.) 
+```ruby
+# Both of these shouldn't be true but they are (because one
+# of the template matches isn't specific enough.)
+member_page.on_page?
+=> true
 
-## URL matchers
+member_edit_page.on_page?
+=> true
+```
+
+If you see something like this happening with insite it should be reported as a bug (if the page templates for the pages in question look OK.)
+
+## URL matchers (deprecated)
 To override the default template URL matching you can define a URL matcher. The URL matcher is a regular expression that's used to match the URL in place of the template. It completely replaces the URL template when it comes to identifying pages:
 
 ```ruby
