@@ -58,7 +58,8 @@ s.login_page
 # At this point, the browser is now on the login_page. Calling the same method again
 # **won't** trigger navigation (since you are already there):
 s.login_page
-=><#LoginPage>
+=><#LoginPage> 
+# Nothing happened here. The site just returns the page without navigating. 
 ```
 
 ### Better visibility into failures triggered by navigation errors  
@@ -86,12 +87,24 @@ Something similar happens if there's an error when updating a page element. The 
 s.example_page1
 => <#ExamplePage1>
 
-# Click on a link that changes the page in the browser (Example Page 2):
+# Now MANUALLY click on some link that leads to another page
+# Insite doesn't know about this change. It still thinks it's
+# On the original page (Example Page 1.) But you're now on a 
+# DIFFERENT page (Let's call it Example Page 2.)
+
+# Now try PROGRAMMATICALLY accessing some feature that was on 
+# the ORIGINAL page (Example Page 1.) Let's assume that Example 
+# Page 1 has a link called "Nav Link" and that the page has a 
+# nav_link method that you can use to access it. 
+#
+# Click on the link (This fails because wrong page is displayed):
 s.nav_link.click
 
-# Try to set a field, thinking that you're still on Example Page 1:
-s.example_page1_text.set "foo"
-# Error raised here.
+# Insite still raises an error. But before doing that it checks
+# to see if the page is being displayed, sees that it's not, and
+# includes that information in the error output. So when you see
+# the error it's a little clearer what happened. It's not that
+# the link was missing, the page was completely wrong.
 ```
 
 ## No need to declare a new variable each time you work with a page
@@ -101,11 +114,18 @@ The site object caches pages whenever you navigate. It also delegates method cal
 # Site caches each page as it as accessed.
 s.login_page
 
-# the log_in method that was defined for the LoginPage class can be called
-# directly from the site object (which will delegate the call down to the
-# page):
+# To see the cached page:
+s.most_recent_page
+=> #<LoginPage:70291309637660 @url_template=#<Addressable::Template:0x3fedf886c3a8 PATTERN:https://some_site.com/login>>
+
+# The site delegates method calls down to the cached page. The LoginPage
+# is currently being displayed and that page supports a log_in method.
+# This next line works because the site sees that the current page supports
+# the method and just passes it down.
 s.log_in(user: "foo@example.com", password: "Passw0rd1")
 
 # You could assign the page object to a variable if you wanted to but it's
 # extra work for no real benefit. 
 ```
+
+As mentioned above, the site object does some context checking when there's a problem accessing an element. It also checks page context when the cached page doesn't support a method call. These checks result in another benefit above and beyond the error handling benefits: You can navigate your site in much the same way you do in real life. The site object handles all of the context for you as you move through the site, clicking on links and buttons — the pages start to fade into the background. And multi-page workflows are much easier.
